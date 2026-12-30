@@ -17,18 +17,23 @@ async function save(page, folder, name) {
   return file;
 }
 
+async function openBrowser(t) {
+  const folder = mkdtempSync(join(tmpdir(), 'slides-'));
+  t.after(() => rmSync(folder, { recursive: true }));
+  const browser = await chromium.launch({ executablePath: chrome });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ offline: true });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('request', request => { if (/^https?:/.test(request.url())) errors.push(request.url()); });
+  page.setDefaultTimeout(4000);
+  return { page, folder, errors };
+}
+
 for (const theme of ['draft', 'field', 'relay']) {
   test(theme + ' keeps edits and separates the review from the audience copy', async t => {
     if (!chrome) return t.skip('Set CHROME_PATH for the browser checks');
-    const folder = mkdtempSync(join(tmpdir(), 'slides-'));
-    t.after(() => rmSync(folder, { recursive: true }));
-    const browser = await chromium.launch({ executablePath: chrome });
-    t.after(() => browser.close());
-    const page = await browser.newPage({ offline: true });
-    const errors = [];
-    page.on('pageerror', error => errors.push(error.message));
-    page.on('request', request => { if (/^https?:/.test(request.url())) errors.push(request.url()); });
-    page.setDefaultTimeout(4000);
+    const { page, folder, errors } = await openBrowser(t);
     await page.goto(new URL('../skills/html-slides/assets/' + theme + '.html', import.meta.url).href);
     assert.equal(await page.locator('section.slide').count(), 5);
     await page.keyboard.press('e');
@@ -56,3 +61,83 @@ for (const theme of ['draft', 'field', 'relay']) {
     assert.deepEqual(errors, []);
   });
 }
+
+test('viewer shares edits across themes and omits review text from audience copies', async t => {
+  if (!chrome) return t.skip('Set CHROME_PATH for the browser checks');
+  const { page, folder, errors } = await openBrowser(t);
+  await page.goto(new URL('../skills/html-slides/assets/viewer.html', import.meta.url).href);
+  const title = page.locator('#canvas h1');
+  const button = name => page.getByRole('button', { name, exact: true });
+  await button('Edit text').click();
+  await title.fill('Edited headline');
+  await page.locator('#canvas .sub').fill('Line one\nLine two');
+  await button('Field').click();
+  assert.equal(await title.innerText(), 'Edited headline');
+  await button('Edit text').click();
+  assert.equal(await page.locator('#canvas .sub').innerText(), 'Line one\nLine two');
+  await button('Notes').click();
+  const note = 'Private note </textarea> & "quotes"';
+  const speaker = page.getByLabel('Speaker note');
+  await speaker.fill(note);
+  await button('Next slide').click();
+  await page.getByLabel('Comment', { exact: true }).fill('Private comment');
+  await button('Add comment').click();
+  await page.getByLabel('Reply').fill('Private reply');
+  await button('Relay').click();
+  await button('Export').click();
+  const draft = await save(page, folder, 'Review draft HTML with notes, comments and replies');
+  await page.goto(pathToFileURL(draft).href);
+  assert.equal(await button('Relay').getAttribute('aria-pressed'), 'true');
+  await button('Notes').click();
+  assert.equal(await speaker.inputValue(), note);
+  await button('Next slide').click();
+  assert.equal(await page.getByLabel('Reply').inputValue(), 'Private reply');
+  assert.equal(await page.locator('#posted').innerText(), 'Private comment');
+  await button('Export').click();
+  const slides = await save(page, folder, 'Slides only HTML without notes or comments');
+  assert.doesNotMatch(readFileSync(slides, 'utf8'), /Private (note|comment|reply)/);
+  await page.goto(pathToFileURL(slides).href);
+  assert.equal(await title.innerText(), 'Edited headline');
+  await button('Notes').click();
+  assert.equal(await speaker.inputValue(), '');
+  await button('Next slide').click();
+  assert.equal(await page.getByLabel('Comment', { exact: true }).inputValue(), '');
+  assert.match(await page.locator('#canvas .active [data-ref]').innerText(), /Fictional example/i);
+  await page.emulateMedia({ media: 'print' });
+  assert.equal(await page.locator('#canvas section.slide:visible').count(), 5);
+  assert.equal(await speaker.isVisible(), false);
+  await page.emulateMedia({ media: 'screen' });
+  await button('Close notes').click();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator('.thumb').nth(3).click();
+  assert.match(await page.locator('#reader table').innerText(), /17/);
+  await button('Present').click();
+  await page.keyboard.press('End');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#position').innerText(), '5 / 5');
+  assert.equal(await button('Next slide').isDisabled(), true);
+  assert.deepEqual(errors, []);
+});
+
+test('viewer numbers and navigates a custom deck on a phone', async t => {
+  if (!chrome) return t.skip('Set CHROME_PATH for the browser checks');
+  const { page, errors } = await openBrowser(t);
+  const template = new URL('../skills/html-slides/assets/viewer.html', import.meta.url);
+  const deck = await page.evaluate(source => {
+    const doc = new DOMParser().parseFromString(source, 'text/html');
+    const stage = doc.getElementById('stage');
+    const sample = stage.lastElementChild;
+    stage.replaceChildren(...Array.from({ length: 12 }, () => sample.cloneNode(true)));
+    return '<!doctype html>' + doc.documentElement.outerHTML;
+  }, readFileSync(template, 'utf8'));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setContent(deck);
+  await page.keyboard.press('End');
+  assert.equal(await page.locator('#position').innerText(), '12 / 12');
+  assert.equal(await page.locator('#stage .active [data-number]').innerText(), '12 / 12');
+  const last = await page.locator('.thumb').last().boundingBox();
+  assert.ok(last.x >= 0 && last.x + last.width <= 390);
+  await page.keyboard.press('Home');
+  assert.equal(await page.locator('#position').innerText(), '1 / 12');
+  assert.deepEqual(errors, []);
+});
