@@ -1,0 +1,37 @@
+# Sources and licenses
+
+Yunaik curates this collection. The [root license](LICENSE) covers original MIT contributions. Each skill includes its license and source credit for separate installation. The links below identify the source revisions.
+
+## Adaptations
+
+Charles Liu wrote the [Charles Skills collection](https://github.com/LemonFace0309/charles-skills/tree/b909ba23f47edd0073098d5b24149350d65cff03). Each adapted skill has a new name, task description and usage example. Yunaik revised tool permissions, removed optional promotional images, updated related skill names and adapted evaluation prompts. The individual READMEs credit the designers and authors cited by Charles.
+
+| Skill | Source | License |
+|---|---|---|
+| [ui-design](skills/ui-design/) | [charles-design-principles](https://github.com/LemonFace0309/charles-skills/tree/b909ba23f47edd0073098d5b24149350d65cff03/skills/design/charles-design-principles) | MIT |
+| [ui-redesign](skills/ui-redesign/) | [charles-unslop](https://github.com/LemonFace0309/charles-skills/tree/b909ba23f47edd0073098d5b24149350d65cff03/skills/design/charles-unslop) | CC-BY-4.0 |
+| [ui-details](skills/ui-details/) | [charles-design-tips](https://github.com/LemonFace0309/charles-skills/tree/b909ba23f47edd0073098d5b24149350d65cff03/skills/drops/charles-design-tips) | MIT |
+| [ui-polish](skills/ui-polish/) | [charles-polish](https://github.com/LemonFace0309/charles-skills/tree/b909ba23f47edd0073098d5b24149350d65cff03/skills/design/charles-polish) | MIT |
+| [ui-motion](skills/ui-motion/) | [charles-ux-animation](https://github.com/LemonFace0309/charles-skills/tree/b909ba23f47edd0073098d5b24149350d65cff03/skills/design/charles-ux-animation) | MIT |
+| [ux-review](skills/ux-review/) | [charles-design-laws](https://github.com/LemonFace0309/charles-skills/tree/b909ba23f47edd0073098d5b24149350d65cff03/skills/drops/charles-design-laws) | MIT |
+| [color-analysis](skills/color-analysis/) | [charles-color-analysis](https://github.com/LemonFace0309/charles-skills/tree/b909ba23f47edd0073098d5b24149350d65cff03/skills/design/charles-color-analysis) | MIT |
+| [design-references](skills/design-references/) | [charles-find-references](https://github.com/LemonFace0309/charles-skills/tree/b909ba23f47edd0073098d5b24149350d65cff03/skills/design/charles-find-references) | MIT |
+| [style-extraction](skills/style-extraction/) | [charles-extract-aesthetic](https://github.com/LemonFace0309/charles-skills/tree/b909ba23f47edd0073098d5b24149350d65cff03/skills/design/charles-extract-aesthetic) | MIT |
+| [hero-mockups](skills/hero-mockups/) | [charles-hero-mockups](https://github.com/LemonFace0309/charles-skills/tree/b909ba23f47edd0073098d5b24149350d65cff03/skills/drops/charles-hero-mockups) | MIT |
+| [store-screenshots](skills/store-screenshots/) | [charles-store-screenshots](https://github.com/LemonFace0309/charles-skills/tree/b909ba23f47edd0073098d5b24149350d65cff03/skills/design/charles-store-screenshots) | MIT |
+| [product-launch-video](skills/product-launch-video/) | [charles-launch-videos](https://github.com/LemonFace0309/charles-skills/tree/b909ba23f47edd0073098d5b24149350d65cff03/skills/editing/charles-launch-videos) | MIT |
+| [subscription-analytics](skills/subscription-analytics/) | [charles-analytics-deep-dive](https://github.com/LemonFace0309/charles-skills/tree/b909ba23f47edd0073098d5b24149350d65cff03/skills/qol/charles-analytics-deep-dive) | MIT |
+| [interactive-lesson](skills/interactive-lesson/) | [charles-learn-anything](https://github.com/LemonFace0309/charles-skills/tree/b909ba23f47edd0073098d5b24149350d65cff03/skills/qol/charles-learn-anything) | MIT |
+| [visual-review](skills/visual-review/) | [charles-review-artifact](https://github.com/LemonFace0309/charles-skills/tree/b909ba23f47edd0073098d5b24149350d65cff03/skills/qol/charles-review-artifact) | MIT |
+
+## Unslop
+
+[Damir Sokolovsky’s Unslop](https://github.com/heydamir/unslop/tree/86c7e48a902b3ebab404a79489efdf16ae068773/skills/unslop) and Charles Liu’s adaptation both use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [redesign notes](skills/ui-redesign/README.md#credits) describe both sets of changes. The [Unslop tests](test/) by Damir Sokolovsky use the new script paths. The included reference images are his examples. The [tool tests](test/tools.test.mjs) and [catalogue tests](test/catalogue.test.mjs) are original MIT work. The colour and style evaluation images come from the corresponding Charles Liu skill revisions listed above. The mascot gallery and rigs are by Yunaik.
+
+## Original work
+
+Yunaik wrote [mascot-design](skills/mascot-design/), [ai-rhetoric-lint](https://github.com/agtai/skills/blob/3d064c7ca38cab24c057b9db7cecfa1b5e712933/ai-rhetoric-lint/SKILL.md) and [oss-readiness](https://github.com/agtai/skills/blob/3d064c7ca38cab24c057b9db7cecfa1b5e712933/oss-readiness/SKILL.md). Each uses MIT here. The last two links identify the AGTAI source versions.
+
+## Optional dependencies
+
+External tools have their own terms. See [Remotion licensing](https://www.remotion.dev/docs/license) before rendering launch videos. Users must clear rights to any images, recordings and music supplied to the tools.
