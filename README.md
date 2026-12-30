@@ -15,7 +15,7 @@
 
 AI gives me a first draft in minutes. Then I spend the time I saved on removing purple gradients, emoji cards and sentences that say nothing.
 
-These 15 skills for Claude Code and Codex give the agent rules, examples and checks for design, slides and text. The agent shows you options, says what each one costs and asks when a fact is missing. You make the calls and correct the details.
+These 15 skills for Claude Code and Codex give the agent rules, examples and checks for design, slides and text. For design, the agent shows you options with their pros and cons. For text, it asks when a fact is missing. You make the calls and correct the details.
 
 They're for professionals and builders, at work or on personal projects. I also made them for people who can't afford a designer.
 
@@ -27,11 +27,11 @@ This installs the three to start with. Type `/ui`, `/html-slides` or `/ai-rhetor
 
 ## See three directions before you pick one
 
-<img src=".github/readme/directions.webp" width="100%" alt="The same keyboard screen four times. Before: three suggested words with no hint. A: the chosen word is marked. B, picked: each word has the arrow of its swipe. C: the chosen word is on the space bar.">
+<img src=".github/readme/directions.webp" width="100%" alt="The same keyboard screen four times. Before: three suggested words with no hint. A: the chosen word is marked. B, picked: arrows show the swipe for the typed word and for the suggested word. C: the chosen word is on the space bar.">
 
-[Flicky](https://github.com/Yunaik/flicky-keyboard) is my open-source keyboard. You swipe to correct a word, and nothing on the screen said which swipe writes which word. I asked for mocks and told the agent it could go "as drastic or small as you want".
+[Flicky](https://github.com/Yunaik/flicky-keyboard) is my open-source keyboard. You swipe to correct a word, and nothing on the screen said which swipe writes which word. I used the redesign guide, now part of [`ui`](skills/ui/), to get mocks and told the agent it could go "as drastic or small as you want".
 
-It drew A, B and C with the pros and cons of each, and recommended B. B puts the arrow of the swipe next to the word. It also makes the keyboard taller and leaves less room for long words. I went with B, and [the pull request](https://github.com/Yunaik/flicky-keyboard/pull/9) builds it for Android, iPhone and HarmonyOS.
+It drew A, B and C with the pros and cons of each, and recommended B. B puts the arrow of the swipe next to the word. It also makes the keyboard taller and leaves less room for long words. I went with B, and [a draft pull request](https://github.com/Yunaik/flicky-keyboard/pull/9) has the code for Android, iPhone and HarmonyOS.
 
 > Redesign the main screen of my app. Show me three directions as HTML mocks next to the original, from small to drastic. Recommend one.
 
@@ -48,20 +48,27 @@ It drew A, B and C with the pros and cons of each, and recommended B. B puts the
 ## Cut the sentences that say nothing
 
 ```diff
-- It's not just a toolbar — it's a testament to seamless collaboration.
-! Antithesis, em dash, puffery. Needs evidence: what does the toolbar do?
-+ The Stop button stays in one place for the whole task.
+- Our findings underscore the importance of rigorously evaluating proposed
+- methods and openly reporting negative or inconclusive results to advance
+- our understanding of the challenges in deep learning.
+! Puffery. What did the study find?
++ The regularization term did not improve test accuracy.
++ In some cases, accuracy fell.
 ```
 
-Does the first line sound familiar? It's AI slop. It's annoying, and sometimes I catch myself talking like that.
+Does the first sentence sound familiar? It's AI slop. It's annoying, and sometimes I catch myself talking like that.
 
-[`ai-rhetoric-lint`](skills/ai-rhetoric-lint/) quotes each hit, names the rule and suggests a rewrite. It isn't allowed to make up a fact. The first line has none, and the linter asks for one. The last line is my answer.
+It is the last sentence of [a paper written by Sakana's AI Scientist](https://github.com/SakanaAI/AI-Scientist-ICLR2025-Workshop-Experiment/blob/master/compositional-regularization/annotated_paper.pdf). Reviewers at an ICLR 2025 workshop [scored it above the average acceptance threshold](https://sakana.ai/ai-scientist-first-publication/). It was an agreed experiment, and the paper was withdrawn afterwards. The finding is in section 4.2.2, and the last two lines are my plain version of it.
+
+[`ai-rhetoric-lint`](skills/ai-rhetoric-lint/) quotes each hit, names the rule and suggests a rewrite. It isn't allowed to make up a fact. When the text has no finding, the linter asks you for it.
 
 > Lint this README and give each finding a location, rule and rewrite.
 
 ## Try the motion before it goes into your app
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset=".github/readme/motion-still.webp"><img src=".github/readme/motion.webp" width="100%" alt="Six looping studies: a landscape changes colour through a moving mask, a drinks can turns from Citrus to Mint, lens parts separate, posters expand in a strip, a foil card catches the light and a landscape turns into print dots."></picture>
+
+<sub>Motion studies that Codex drew in code.</sub>
 
 When movement could explain something, [`ui`](skills/ui/) shows you a still and one working preview with the same content. You compare them before anything changes in your project. It also plans the version for people who turn motion off.
 
@@ -71,13 +78,15 @@ When movement could explain something, [`ui`](skills/ui/) shows you a still and 
 
 <a href="skills/mascot-design/"><picture><source media="(prefers-reduced-motion: reduce)" srcset=".github/readme/mascots-still.webp"><img src=".github/readme/mascots.webp" width="100%" alt="Five moving mascots: a pigeon staring at a phone, a potted flower, a smug purple pebble, a rubber stamp with an approved form and a cassette tape."></picture></a>
 
+<sub>The reference characters that come with the skill.</sub>
+
 [`mascot-design`](skills/mascot-design/) starts with the character's job in your app, then draws it in SVG with poses for moments such as idle, success and error.
 
 > Design a small origami bird that shows when a document is saving, saved or offline.
 
 ## You still make the call
 
-In one mock, the agent put "Esc Esc" next to a crossed-out microphone. I couldn't tell what it meant and said so. It moved the microphone and wrote "Esc Esc to stop" beside the button.
+In one mock, the agent put "Esc Esc" next to a crossed-out microphone. I couldn't tell what it meant and said so. It moved the microphone and wrote "Esc Esc to stop" beside the button. I asked why the microphone had moved away. The agent called that a mistake and put it back in a fixed place.
 
 People draft, brainstorm and correct. The agent draws the options, measures and does the repetitive parts.
 
@@ -143,6 +152,6 @@ Some skills also need Python, Node.js, Chrome or FFmpeg. Each skill's README lis
 
 Most of these skills are adapted from [Charles Liu's collection](https://github.com/LemonFace0309/charles-skills). The redesign guide also builds on [Damir Sokolovsky's Unslop](https://github.com/heydamir/unslop). The slide stage draws on [Zara Zhang's Frontend Slides](https://github.com/zarazhangrui/frontend-slides). Thank you all.
 
-The redesign guide, its tools and its evaluation cases use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Everything else is MIT. [ATTRIBUTION.md](ATTRIBUTION.md) lists the source revisions and exceptions.
+The redesign guide, its tools, its evaluation cases and the adapted Unslop tests use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The other guides and skills use MIT. [ATTRIBUTION.md](ATTRIBUTION.md) lists the source revisions and exceptions.
 
 [Contributing and testing](CONTRIBUTING.md) · [Changes](CHANGELOG.md)
