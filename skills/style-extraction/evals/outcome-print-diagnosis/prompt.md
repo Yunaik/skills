@@ -1,0 +1,1 @@
+Two posters share a red disc, a black and white mountain and a grid. One has regularly spaced dots of different sizes. The other has irregular specks across the type and image. What can we reuse? Work from this description only.

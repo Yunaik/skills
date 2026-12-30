@@ -1,0 +1,1 @@
+Review this mobile sign-in flow from my notes only. A fixed header covers the heading after a help link opens. Users enter a six-digit code. Some codes start with zero. When I move between help links on desktop, the highlight disappears briefly. Keep the brand and layout.

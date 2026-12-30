@@ -1,0 +1,1 @@
+Our sound studio sells one portable radio. The product page needs a distinct direction. We have three photos and a spec sheet. Explore how the page could explain the tuning dial. We have plain HTML and CSS. Show me your proposal before changing the site.

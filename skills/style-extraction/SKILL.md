@@ -10,7 +10,7 @@ Measure recurring choices and document exceptions in STYLE.md. Respect restricti
 
 Keep work local by default. Obtain explicit permission for account access, uploads, paid requests and publication. Confirm the inputs, destination and budget before using external services. Use local alternatives when permission is absent.
 
-Read [the procedure](GUIDE.md) for the applicable steps. Paths start at this skill’s directory. Follow the limits above throughout. Other skills mentioned in the procedure are optional.
+Read [the procedure](GUIDE.md) for the applicable steps. For posters, packaging, layered images and type specimens, use the [comparison checks](references/comparisons.md) before naming a treatment. If the user supplies only a description, give provisional hypotheses and the visual evidence needed to test them. Paths start at this skill’s directory. Follow the limits above throughout. Other skills mentioned in the procedure are optional.
 
 Use Python 3 with NumPy and Pillow. Video sampling requires FFmpeg. Page captures require Chrome. Independent grading requires a separate reviewer.
 

@@ -16,6 +16,8 @@ npx skills add Yunaik/skills --skill ui
 | The filter drawer snaps shut when I tap twice. | [Motion](references/motion/GUIDE.md) |
 | The save dialog feels off. Review it on phone and desktop. Leave the code unchanged. | [Polish](references/polish/GUIDE.md) |
 
+For an open visual brief, the agent compares [design directions](references/directions.md) on the same content. Ask “How could visitors inspect the dial on our radio?” to see when the agent would preview an [interactive effect](references/effects.md). The [library directory](references/libraries.md) lists optional tools. The [screen checks](references/checks.md) also apply to existing designs.
+
 ## Tools
 
 A screenshot or source files can answer many layout questions. Use a running interface to test interactions. For frame captures, use Node.js 22.12 or later and Chrome. Run `npm ci --prefix references/polish/scripts` from this skill’s directory. For redesign snapshots, install Playwright in the working project and provide Chromium or Chrome. Recording analysis and video export also use FFmpeg.
