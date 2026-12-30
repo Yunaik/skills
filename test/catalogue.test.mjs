@@ -12,7 +12,19 @@ function invoke(script, ...args) {
 test('the catalogue validates the release and counts every skill', () => {
   const result = invoke('check');
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /19 skills/);
+  assert.match(result.stdout, /15 skills/);
+});
+
+test('one UI install exposes example requests for all five guides', () => {
+  for (const id of ['trigger-card-states', 'trigger-request', 'trigger-dropdown-open', 'trigger-modal-off', 'trigger-ai-landing']) {
+    const prompt = invoke('eval', 'ui', id);
+    assert.equal(prompt.status, 0, prompt.stderr);
+    assert.ok(prompt.stdout.trim());
+    assert.match(invoke('eval', 'ui', id, '--rubric').stdout, /"skill"/);
+  }
+  for (const name of ['ui-design', 'ui-details', 'ui-motion', 'ui-polish', 'ui-redesign']) {
+    assert.equal(invoke('eval', name).status, 1);
+  }
 });
 
 test('a renamed directory cannot silently change the install name', () => {
@@ -23,6 +35,16 @@ test('a renamed directory cannot silently change the install name', () => {
   const result = invoke('check', root);
   assert.equal(result.status, 1);
   assert.match(result.stderr, /after.*before/);
+});
+
+test('an unsupported license identifies the affected skill', () => {
+  const root = mkdtempSync(join(tmpdir(), 'catalogue-'));
+  const dir = join(root, 'sample');
+  mkdirSync(dir);
+  writeFileSync(join(dir, 'SKILL.md'), '---\nname: sample\ndescription: Check one page.\nlicense: unknown\n---\n# Sample');
+  const result = invoke('check', root);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /sample needs a known license/);
 });
 
 test('an evaluation exposes the task before showing the answer key', () => {

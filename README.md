@@ -1,30 +1,26 @@
 # Skills for Claude Code and Codex
 
-Use these 19 skills to design interfaces, create visual materials, analyse subscriptions, review prose and check open source releases. Each skill includes instructions, a sample request and its license. Install just the ones you use.
+Use these 15 skills to design interfaces, create visual materials, analyse subscriptions, review prose and check open source releases. Each skill includes instructions, a sample request and its license. Install just the ones you use.
 
-## Try one
+## Start with `ui` for interface design
 
 From a project directory with Node.js and npm, run the following command and choose your agent.
 
 ```sh
-npx skills add Yunaik/skills --skill ui-polish
+npx skills add Yunaik/skills --skill ui
 ```
 
-Open a new session and try this request with a screen you can share.
+In a new session, type `/ui` in Claude Code or `$ui` in Codex. Describe what you want to build or what feels wrong. The agent chooses a [guide](skills/ui/README.md#examples) from your request and the screen.
 
-> Use ui-polish to review the save dialog at phone and desktop widths. Check keyboard access, slow responses and failed saves. Describe what you could reproduce and leave the code unchanged.
+> Review the save dialog at phone and desktop widths. Check keyboard access, slow responses and failed saves. Describe what you could reproduce and leave the code unchanged.
 
-To install the collection, use `npx skills add Yunaik/skills --skill '*'`. For a reproducible installation, check out a reviewed commit and run `npx skills add . --skill ui-polish` from that checkout.
+To install the collection, use `npx skills add Yunaik/skills --skill '*'`. For a reproducible installation, check out a reviewed commit and run `npx skills add . --skill ui` from that checkout.
 
 ## Interface design
 
 | Skill | When to use it |
 | --- | --- |
-| [`ui-design`](skills/ui-design/) | Design a new screen or component. |
-| [`ui-redesign`](skills/ui-redesign/) | Redesign an existing interface that looks generic or AI-generated. |
-| [`ui-details`](skills/ui-details/) | Fix a specific visual detail such as text alignment, line breaks, padding or button labels. |
-| [`ui-polish`](skills/ui-polish/) | Check a working interface for layout shifts, missing feedback, focus problems and motion glitches. |
-| [`ui-motion`](skills/ui-motion/) | Design or debug transitions, gestures, animation timing and interruption in an interface. |
+| [`ui`](skills/ui/) | Start here for new screens, redesigns, layout fixes, motion and finishing passes. |
 | [`ux-review`](skills/ux-review/) | Review a user journey for confusing choices, hidden actions, loss of input and recovery problems. |
 | [`color-analysis`](skills/color-analysis/) | Measure contrast and colour relationships on a screen, image or palette. |
 
@@ -50,9 +46,7 @@ To install the collection, use `npx skills add Yunaik/skills --skill '*'`. For a
 | [`ai-rhetoric-lint`](skills/ai-rhetoric-lint/) | Review prose for formulaic rhetoric, vague claims and inflated language. |
 | [`oss-readiness`](skills/oss-readiness/) | Audit a repository before public release. |
 
-## Choose a design skill
-
-For a new screen, start with [ui-design](skills/ui-design/). For a screen that looks generic, [ui-redesign](skills/ui-redesign/) starts with an audit of the existing design. When the task is hard to finish, [ux-review](skills/ux-review/) follows the steps a user takes. Use [ui-polish](skills/ui-polish/) to inspect the finished behaviour.
+## More examples
 
 [View the mascot gallery](skills/mascot-design/references/gallery.jpg) or [try a lesson about anti-aliasing](skills/interactive-lesson/examples/anti-aliasing/).
 
@@ -64,6 +58,6 @@ Review scripts before execution. Use test accounts and local copies of inputs. H
 
 ## Credits and verification
 
-Yunaik adapted selected skills by [Charles Liu](https://github.com/LemonFace0309/charles-skills) and combined his redesign procedure with [Damir Sokolovsky’s Unslop](https://github.com/heydamir/unslop). The redesign skill uses [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The other skills use MIT. See [source revisions, credits and exceptions](ATTRIBUTION.md).
+Yunaik adapted selected skills by [Charles Liu](https://github.com/LemonFace0309/charles-skills) and combined his redesign procedure with [Damir Sokolovsky’s Unslop](https://github.com/heydamir/unslop). The redesign guide, its tools and its evaluation cases use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The other guides and skills use MIT. See [source revisions, credits and exceptions](ATTRIBUTION.md).
 
 [Contributing and testing](CONTRIBUTING.md) · [Changes](CHANGELOG.md)

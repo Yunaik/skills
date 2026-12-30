@@ -1,6 +1,6 @@
 ---
 name: ux-review
-description: "Review a user journey for confusing choices, hidden actions, loss of input and recovery problems. Use ui-details for visual refinements."
+description: "Review a user journey for confusing choices, hidden actions, loss of input and recovery problems. Use the ui skill for visual refinements."
 license: MIT
 ---
 

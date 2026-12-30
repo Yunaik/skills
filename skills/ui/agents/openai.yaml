@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI design (start here)"
+  short_description: "Describe your screen or symptom. UI chooses the guide."
+  default_prompt: "Use $ui to review this screen and suggest the smallest useful change."

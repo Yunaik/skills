@@ -1,6 +1,6 @@
 ---
 name: hero-mockups
-description: "Plan and render alternative images for the first screen of a landing page. Use ui-design to implement a working page."
+description: "Plan and render alternative images for the first screen of a landing page. Use the ui skill to implement a working page."
 license: MIT
 ---
 

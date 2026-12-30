@@ -16,7 +16,7 @@ function metadata(dir, name) {
   requireThat(name === spec.name, name + ' declares ' + spec.name);
   requireThat(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name) && name.length <= 64, name + ' is invalid');
   requireThat(typeof spec.description === 'string' && spec.description.trim() && spec.description.length <= 1024, name + ' needs a description');
-  requireThat(['MIT', 'CC-BY-4.0'].includes(spec.license), name + ' needs a known license');
+  requireThat(['MIT', 'CC-BY-4.0', 'MIT AND CC-BY-4.0'].includes(spec.license), name + ' needs a known license');
 }
 
 function checkLinks(file) {

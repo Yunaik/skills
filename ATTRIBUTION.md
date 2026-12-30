@@ -8,11 +8,11 @@ Charles Liu wrote the [Charles Skills collection](https://github.com/LemonFace03
 
 | Skill | Source | License |
 |---|---|---|
-| [ui-design](skills/ui-design/) | [charles-design-principles](https://github.com/LemonFace0309/charles-skills/tree/b909ba23f47edd0073098d5b24149350d65cff03/skills/design/charles-design-principles) | MIT |
-| [ui-redesign](skills/ui-redesign/) | [charles-unslop](https://github.com/LemonFace0309/charles-skills/tree/b909ba23f47edd0073098d5b24149350d65cff03/skills/design/charles-unslop) | CC-BY-4.0 |
-| [ui-details](skills/ui-details/) | [charles-design-tips](https://github.com/LemonFace0309/charles-skills/tree/b909ba23f47edd0073098d5b24149350d65cff03/skills/drops/charles-design-tips) | MIT |
-| [ui-polish](skills/ui-polish/) | [charles-polish](https://github.com/LemonFace0309/charles-skills/tree/b909ba23f47edd0073098d5b24149350d65cff03/skills/design/charles-polish) | MIT |
-| [ui-motion](skills/ui-motion/) | [charles-ux-animation](https://github.com/LemonFace0309/charles-skills/tree/b909ba23f47edd0073098d5b24149350d65cff03/skills/design/charles-ux-animation) | MIT |
+| [UI design](skills/ui/references/design/) | [charles-design-principles](https://github.com/LemonFace0309/charles-skills/tree/b909ba23f47edd0073098d5b24149350d65cff03/skills/design/charles-design-principles) | MIT |
+| [UI redesign](skills/ui/references/redesign/) | [charles-unslop](https://github.com/LemonFace0309/charles-skills/tree/b909ba23f47edd0073098d5b24149350d65cff03/skills/design/charles-unslop) | CC-BY-4.0 |
+| [UI details](skills/ui/references/details/) | [charles-design-tips](https://github.com/LemonFace0309/charles-skills/tree/b909ba23f47edd0073098d5b24149350d65cff03/skills/drops/charles-design-tips) | MIT |
+| [UI polish](skills/ui/references/polish/) | [charles-polish](https://github.com/LemonFace0309/charles-skills/tree/b909ba23f47edd0073098d5b24149350d65cff03/skills/design/charles-polish) | MIT |
+| [UI motion](skills/ui/references/motion/) | [charles-ux-animation](https://github.com/LemonFace0309/charles-skills/tree/b909ba23f47edd0073098d5b24149350d65cff03/skills/design/charles-ux-animation) | MIT |
 | [ux-review](skills/ux-review/) | [charles-design-laws](https://github.com/LemonFace0309/charles-skills/tree/b909ba23f47edd0073098d5b24149350d65cff03/skills/drops/charles-design-laws) | MIT |
 | [color-analysis](skills/color-analysis/) | [charles-color-analysis](https://github.com/LemonFace0309/charles-skills/tree/b909ba23f47edd0073098d5b24149350d65cff03/skills/design/charles-color-analysis) | MIT |
 | [design-references](skills/design-references/) | [charles-find-references](https://github.com/LemonFace0309/charles-skills/tree/b909ba23f47edd0073098d5b24149350d65cff03/skills/design/charles-find-references) | MIT |
@@ -30,7 +30,7 @@ Charles Liu wrote the [Charles Skills collection](https://github.com/LemonFace03
 
 ## Unslop
 
-[Damir Sokolovsky’s Unslop](https://github.com/heydamir/unslop/tree/86c7e48a902b3ebab404a79489efdf16ae068773/skills/unslop) and Charles Liu’s adaptation both use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [redesign notes](skills/ui-redesign/README.md#credits) describe both sets of changes. The [Unslop tests](test/) by Damir Sokolovsky use the new script paths. The included reference images are his examples. The [tool tests](test/tools.test.mjs) and [catalogue tests](test/catalogue.test.mjs) are original MIT work. The colour and style evaluation images come from the corresponding Charles Liu skill revisions listed above. The mascot gallery and rigs are by Yunaik.
+[Damir Sokolovsky’s Unslop](https://github.com/heydamir/unslop/tree/86c7e48a902b3ebab404a79489efdf16ae068773/skills/unslop) and Charles Liu’s adaptation both use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [redesign notes](skills/ui/references/redesign/README.md#credits) describe both sets of changes. The [Unslop tests](test/) by Damir Sokolovsky use the new script paths. The included reference images are his examples. The [tool tests](test/tools.test.mjs) and [catalogue tests](test/catalogue.test.mjs) are original MIT work. The colour and style evaluation images come from the corresponding Charles Liu skill revisions listed above. The mascot gallery and rigs are by Yunaik.
 
 ## Original work
 

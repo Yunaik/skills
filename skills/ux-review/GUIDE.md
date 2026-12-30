@@ -2,7 +2,7 @@
 
 A screen or flow people get through without stopping to think: it shows only what their task needs, asks for nothing the app could work out, reads in groups at a glance, puts one thing first, and ends by telling them it worked. Each of the 20 laws below says what people do, what to build because of it, and how to check it, so building a screen and reviewing one walk the same steps.
 
-The laws are as Jon Yablonski's Laws of UX states them, plus three from elsewhere: progressive disclosure (Jakob Nielsen), recognition over recall (Laws of UX's page on working memory, and Nielsen's sixth usability heuristic) and the default effect (Johnson and Goldstein, 2003). Motion, target sizes, how many choices to offer, chunking, conventions, messy input and response times are outside these 20 laws (ui-motion covers them with Fitts's, Hick's, Miller's, Jakob's and Postel's laws and the Doherty threshold), so a problem there goes in the list of problems no law covers.
+The laws are as Jon Yablonski's Laws of UX states them, plus three from elsewhere: progressive disclosure (Jakob Nielsen), recognition over recall (Laws of UX's page on working memory, and Nielsen's sixth usability heuristic) and the default effect (Johnson and Goldstein, 2003). Motion, target sizes, how many choices to offer, chunking, conventions, messy input and response times are outside these 20 laws (the motion guide in the ui skill covers them with Fitts's, Hick's, Miller's, Jakob's and Postel's laws and the Doherty threshold), so a problem there goes in the list of problems no law covers.
 
 # Steps
 
