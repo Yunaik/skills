@@ -24,6 +24,10 @@ Charles Liu wrote the [Charles Skills collection](https://github.com/LemonFace03
 | [interactive-lesson](skills/interactive-lesson/) | [charles-learn-anything](https://github.com/LemonFace0309/charles-skills/tree/b909ba23f47edd0073098d5b24149350d65cff03/skills/qol/charles-learn-anything) | MIT |
 | [visual-review](skills/visual-review/) | [charles-review-artifact](https://github.com/LemonFace0309/charles-skills/tree/b909ba23f47edd0073098d5b24149350d65cff03/skills/qol/charles-review-artifact) | MIT |
 
+## HTML slides
+
+[HTML slides](skills/html-slides/) includes three original themes with inline drawings and separate downloads for draft and audience copies. The fixed-size stage draws on [Zara Zhang’s Frontend Slides](https://github.com/zarazhangrui/frontend-slides/tree/9906a34d640d2111f724544cbc50f7f130569ae1). The [skill license](skills/html-slides/LICENSE) includes both MIT notices.
+
 ## Unslop
 
 [Damir Sokolovsky’s Unslop](https://github.com/heydamir/unslop/tree/86c7e48a902b3ebab404a79489efdf16ae068773/skills/unslop) and Charles Liu’s adaptation both use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [redesign notes](skills/ui-redesign/README.md#credits) describe both sets of changes. The [Unslop tests](test/) by Damir Sokolovsky use the new script paths. The included reference images are his examples. The [tool tests](test/tools.test.mjs) and [catalogue tests](test/catalogue.test.mjs) are original MIT work. The colour and style evaluation images come from the corresponding Charles Liu skill revisions listed above. The mascot gallery and rigs are by Yunaik.

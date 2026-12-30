@@ -1,6 +1,6 @@
 # Skills for Claude Code and Codex
 
-Use these 18 skills to design interfaces, create visual materials, analyse subscriptions, review prose and check open source releases. Each skill includes instructions, a sample request and its license. Install just the ones you use.
+Use these 19 skills to design interfaces, create visual materials, analyse subscriptions, review prose and check open source releases. Each skill includes instructions, a sample request and its license. Install just the ones you use.
 
 ## Try one
 
@@ -38,6 +38,7 @@ To install the collection, use `npx skills add Yunaik/skills --skill '*'`. For a
 | [`store-screenshots`](skills/store-screenshots/) | Design and export App Store or Google Play screenshot sets from real application captures. |
 | [`product-launch-video`](skills/product-launch-video/) | Storyboard and render a software launch video from actual product interactions. |
 | [`mascot-design`](skills/mascot-design/) | Design, draw or animate an original product mascot. |
+| [`html-slides`](skills/html-slides/) | Create an editable offline presentation and export a PDF. |
 
 ## Analysis, writing and development
 

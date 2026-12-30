@@ -12,7 +12,7 @@ function invoke(script, ...args) {
 test('the catalogue validates the release and counts every skill', () => {
   const result = invoke('check');
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /18 skills/);
+  assert.match(result.stdout, /19 skills/);
 });
 
 test('a renamed directory cannot silently change the install name', () => {
