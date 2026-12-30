@@ -48,19 +48,22 @@ It drew A, B and C with the pros and cons of each, and recommended B. B puts the
 ## Cut the sentences that say nothing
 
 ```diff
-- Our findings underscore the
-- importance of rigorously
-- evaluating proposed methods
-- and openly reporting
+- Our findings underscore
+- the importance of
+- rigorously evaluating
+- proposed methods and
+- openly reporting
 - negative or inconclusive
 - results to advance our
 - understanding of the
-- challenges in deep learning.
+- challenges in deep
+- learning.
 ! Puffery.
 ! What did the study find?
-+ The regularization term did
-+ not improve test accuracy.
-+ In some cases, accuracy fell.
++ The regularization term
++ did not improve test
++ accuracy. In some cases,
++ accuracy fell.
 ```
 
 Does the first sentence sound familiar? It's AI slop. It's annoying, and sometimes I catch myself talking like that.
