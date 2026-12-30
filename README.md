@@ -34,7 +34,7 @@ To install the collection, use `npx skills add Yunaik/skills --skill '*'`. For a
 | [`store-screenshots`](skills/store-screenshots/) | Design and export App Store or Google Play screenshot sets from real application captures. |
 | [`product-launch-video`](skills/product-launch-video/) | Storyboard and render a software launch video from actual product interactions. |
 | [`mascot-design`](skills/mascot-design/) | Design, draw or animate an original product mascot. |
-| [`html-slides`](skills/html-slides/) | Create an editable offline presentation and export a PDF. |
+| [`html-slides`](skills/html-slides/) | Choose from [20 slide templates](skills/html-slides/assets/templates/index.html), edit a deck offline and print a PDF. |
 
 ## Analysis, writing and development
 

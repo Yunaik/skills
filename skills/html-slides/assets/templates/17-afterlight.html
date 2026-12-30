@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="category" content="Creative">
+<title>Afterlight · Film treatment</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#17202e;--muted:#586778;--line:#dce1e8;--blue:#234cd8;--soft:#ecf0ff;--paper:#f0f2f6}
+body{margin:0;color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:var(--paper);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;min-height:44px;min-width:44px;background:transparent;border:0;border-radius:9px;color:inherit;font:inherit;font-weight:550;white-space:nowrap;padding:0 14px;touch-action:manipulation}
+button:hover{background:#e8ecf3}
+button:active{background:#dce3f2}
+button[aria-pressed=true]{color:var(--blue);background:var(--soft)}
+button:disabled{opacity:.42;cursor:default;background:none}
+button:focus-visible,textarea:focus-visible{outline:3px solid #5874ec;outline-offset:2px}
+button svg,.brand svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+button.primary{color:white;background:var(--blue);padding-inline:19px}
+button.primary:hover{background:#193caf}
+.top,.brand,.themes,.actions,.foot,.pager,.mini,.row,.actions-mobile,.heading,.subhead{display:flex;align-items:center}
+.top{height:74px;padding:0 26px;gap:20px;justify-content:space-between;background:white;border-bottom:1px solid var(--line);position:relative;z-index:4}
+.brand{font-size:17px;font-weight:635;letter-spacing:-.4px;gap:13px;min-width:0}
+.brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand svg{height:30px;width:30px;color:var(--blue)}
+.themes{gap:2px;border-radius:12px;padding:3px;background:#f1f3f6}
+.themes button{gap:8px;padding:0 14px;font-size:13px;color:var(--muted)}
+.themes button[aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 3px #14244124,0 0 0 1px #132a4410}
+.themes i{width:17px;height:17px;border-radius:5px;border:1px solid #17202e1c;background:linear-gradient(135deg,var(--light) 49%,var(--tone) 50%)}
+.actions{gap:4px}
+.actions .export{margin-left:10px}
+.export{position:relative}
+#menu{position:absolute;right:0;top:calc(100% + 8px);padding:6px;border:1px solid var(--line);box-shadow:0 14px 40px #22305521,0 2px 6px #2230550b;background:white;width:min(318px,94vw);border-radius:14px}
+#menu button{width:100%;text-align:left;justify-content:flex-start;padding:12px;gap:14px}
+#menu button span{display:grid;white-space:normal}
+#menu small{color:var(--muted);font-weight:400;font-size:13px}
+.shell{display:flex;height:calc(100dvh - 74px)}
+.workspace{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:16px;padding:24px 32px 18px}
+.surface{display:grid;place-items:center;min-height:0;container-type:size}
+#canvas{width:min(100cqw,177.777cqh);aspect-ratio:16/9;box-shadow:0 1px 2px #17202e1c,0 12px 30px -10px #17202e1c,0 0 0 1px #17202e11;border-radius:5px;overflow:hidden}
+.foot{gap:12px;justify-content:space-between;width:100%;max-width:1410px;margin:auto}
+.pager,.actions-mobile{gap:4px}
+.pager button,.actions-mobile button,.heading button{padding:0}
+#position{width:56px;color:#37485b;font-weight:550;text-align:center;font-variant-numeric:tabular-nums}
+#strip{display:flex;justify-content:safe center;overflow-x:auto;padding:6px;gap:12px;min-width:0;flex:1}
+.thumb{flex-shrink:0;position:relative;padding:0;width:clamp(78px,17%,138px);aspect-ratio:16/9;border-radius:4px;box-shadow:0 1px 3px #0f1b3217;overflow:hidden}
+.thumb > span{width:100%;height:100%;display:block;pointer-events:none}
+.thumb[aria-current=true]{outline:2px solid var(--blue);outline-offset:3px}
+.thumb:hover:not([aria-current=true]){outline:1px solid #7e8da4;outline-offset:2px}
+.thumb:focus-visible{outline-color:var(--ink)}
+.thumb.has-note:after{content:'';position:absolute;right:4px;top:4px;background:var(--blue);border:2px solid white;width:7px;height:7px;border-radius:50%}
+.actions-mobile{justify-content:end;width:152px}
+.small-control{display:none}
+#review{width:336px;background:white;border-left:1px solid var(--line);overflow:auto;padding:16px 21px 24px}
+.heading,.row,.subhead{justify-content:space-between}
+.heading{padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:20px}
+h2,h3,p{margin:0}
+h2{font-size:18px;letter-spacing:-.5px}
+h3{font-size:14px;font-weight:600}
+.row{margin-bottom:9px}
+.subhead{font-size:13px;color:var(--muted);margin-top:4px}
+textarea{display:block;width:100%;padding:12px 13px;font:inherit;color:var(--ink);background:white;border:1px solid #c9d1db;border-radius:9px;resize:vertical;min-height:76px}
+textarea::placeholder{color:#69788c}
+#note{height:158px}
+.hint{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;margin:9px 0 22px}
+.hint svg{height:15px;width:15px;fill:none;stroke:currentColor;stroke-width:1.7}
+#discussion{border-top:1px solid var(--line);padding-top:22px}
+#post{margin-top:10px;float:right}
+#post:disabled{background:#e4e8f0;color:#526174;opacity:1}
+#posted{overflow-wrap:anywhere;white-space:pre-wrap;padding:13px;background:#f1f4f8;border-radius:9px;margin:0 0 16px}
+#reader{display:none}
+#feedback{position:fixed;bottom:115px;left:50%;transform:translateX(-50%);border-radius:9px;background:#172336;color:white;font-size:14px;box-shadow:0 5px 25px #18284625;padding:12px 18px;max-width:95vw;width:max-content;z-index:5;pointer-events:none}
+#feedback:empty{display:none}
+body.presenting .top,body.presenting #review,body.presenting .foot,body.presenting #reader{display:none}
+body.presenting .shell{height:100dvh;background:#10131a;display:block}
+body.presenting .workspace{padding:0;display:block;height:100%}
+body.presenting .surface{width:100%;height:100%;margin:0}
+body.presenting #canvas{border-radius:0}
+#leave{display:none}
+@media screen{body.presenting #leave{display:flex;position:fixed;right:12px;bottom:12px;background:#141d2df5;color:white;gap:4px;align-items:center;border-radius:10px;padding:0 4px;opacity:.7}
+#leave button:hover{background:#43516b}}
+@media(min-width:1200px){.brand{max-width:calc(50% - 170px)}.themes{position:absolute;left:50%;transform:translateX(-50%)}}
+@media(max-width:1090px){.actions button:not(#exports) .btntext{display:none}.actions button:not(#exports){padding:0}.workspace{padding-inline:16px}.actions-mobile{width:auto}.top{padding:0 16px;gap:12px}#strip{gap:9px}}
+@media(max-width:920px){.themes button{padding:0 9px}.brand{font-size:15px;gap:8px}.shell:has(#review:not([hidden])) #strip{display:none}}
+@media(max-width:760px){
+.top{height:114px;padding:7px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 4px}
+.actions>#notes,.actions>#edit{display:none}
+.actions .export{margin:0}
+#exports{padding:0 12px;font-size:13px}
+.brand svg{width:24px}.brand{font-size:15px}
+.themes{grid-row:2;grid-column:span 2;justify-content:space-around;padding:0}
+.themes button{flex:1;font-size:12px;padding:0 4px;gap:5px}
+.shell{display:block;height:auto}
+.workspace{padding:14px 12px 0;gap:10px;display:block}
+.surface{width:100%;aspect-ratio:16/9;margin-bottom:8px}
+.foot{gap:4px;flex-wrap:wrap}
+.pager,.actions-mobile{gap:0}
+.actions-mobile{width:auto}
+#strip{order:3;flex:1 0 100%;gap:8px;padding:10px 6px}
+.thumb{width:max(44px,calc(20% - 7px));min-height:44px;display:grid;place-items:center;overflow:visible;box-shadow:none}
+.thumb > span{aspect-ratio:16/9;overflow:hidden;height:auto;border-radius:4px}
+.small-control{display:inline-flex}
+#review{width:auto;border:0;border-top:1px solid var(--line);margin-top:8px;padding:10px 18px 22px}
+#review:not([hidden])~#reader{display:none}
+.heading{margin-bottom:12px;padding-bottom:7px}
+#note{height:88px}textarea{font-size:16px}
+#reader{display:block;border-top:1px solid var(--line);background:white;padding:22px 20px;min-height:52vh;margin-top:8px;font-size:16px;color:#33435a}
+#reader h2{color:var(--ink);line-height:1.17;font-size:25px;margin:7px 0 16px}
+#reader h3{margin-top:16px;font-size:17px}
+#reader p{margin:7px 0}
+#reader small{font-size:12px;color:var(--muted)}
+#feedback{bottom:24px}
+body.presenting .surface{aspect-ratio:auto}
+}
+@media(prefers-reduced-motion:no-preference){button{transition:background-color .12s}#menu,#feedback:not(:empty){animation:pop .14s ease-out}#review{animation:pop .15s ease-out}@keyframes pop{from{opacity:0;translate:0 4px}to{opacity:1;translate:0 0}}}
+#revise{min-width:44px;font-size:13px;color:var(--blue);padding:0}#discussion .row{min-height:44px;margin:-12px 0 0}.themes button{font-weight:550}#reader table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:16px 0}#reader th,#reader td{font-size:14px;padding:8px 0;border-bottom:1px solid var(--line);text-align:right}#reader tr>:first-child{text-align:left}#reader caption{text-align:left;font-size:13px}#reader th,#reader td{overflow-wrap:anywhere}#reader table{table-layout:fixed} #menu button:focus-visible{outline-offset:0}</style>
+<style id="slide-styles">
+.paper{--original:#211d19;--bg:#211d19;--ink:#fff5de;--ac:#fba748;--alt:#815428;--face:Georgia,"Times New Roman",serif;--weight:400;--track:-.052em;--size:137px}
+.paper{
+position:relative;width:1920px;height:1080px;transform-origin:0 0;transform:scale(var(--s));line-height:normal;font-weight:400;text-align:left;white-space:normal;
+*{box-sizing:border-box}
+&{--hair:color-mix(in srgb,var(--ink) 32%,transparent);--soft:color-mix(in srgb,var(--ink) 9%,transparent);--mono:Menlo,Consolas,monospace}
+&[data-skin=paper]{--bg:#fcf9ef;--ink:#221f1b;--ac:#7a3422;--alt:#cba48b}
+&[data-skin=night]{--bg:#141826;--ink:#f7f5ff;--ac:#b8d7ff;--alt:#536993}
+.slide{position:absolute;inset:0;visibility:hidden;overflow:hidden;background:var(--bg);color:var(--ink);font:400 40px/1.26 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em}
+.slide.active{visibility:visible}
+h1,h2,h3,p{margin:0}
+header,footer{position:absolute;left:96px;right:96px;display:flex;justify-content:space-between;align-items:center;font:500 24px/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase;z-index:2}
+header{top:60px;border-bottom:2px solid var(--hair);padding-bottom:22px}
+header .label{display:flex;align-items:center;gap:20px}
+header .label:before{content:'';display:block;width:24px;height:24px;background:var(--ac)}
+footer{bottom:44px;font-size:21px;letter-spacing:.02em}
+h1,h2,.big,.pair h3,.steps h3,.sequence h3{font-family:var(--face);font-weight:var(--weight);letter-spacing:var(--track)}
+h1{font-size:var(--size);line-height:1.02;width:880px}
+h1 em{color:var(--ac);font-style:normal}
+.intro{position:absolute;left:96px;top:50%;transform:translateY(-42%);width:880px}
+.intro p{font-size:37px;margin-top:55px;letter-spacing:-.02em}
+.art{position:absolute;top:122px;right:64px;width:840px;height:840px;background:var(--original)}
+.art svg{width:100%;height:100%;display:block}
+h2{position:absolute;top:167px;left:94px;right:94px;font-size:88px;line-height:1.04;text-wrap:balance}
+.body{position:absolute;top:394px;bottom:140px;left:96px;right:96px;display:grid;align-items:center;gap:86px}
+h3{font-size:46px;line-height:1.11;letter-spacing:-.035em;font-weight:600;margin-bottom:24px}
+p{font-size:38px;line-height:1.34;text-wrap:pretty}
+.big{font-size:134px;line-height:1.04;color:var(--ac);white-space:nowrap;display:block}
+.hero{grid-template-columns:1.3fr 1fr}
+.hero .big{font-size:var(--hero);padding:75px 0;border-block:2px solid var(--hair);text-align:center}
+.pair{grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.pair .block{border-top:4px solid var(--ac);padding:37px 20px 0 0}
+.pair .big{margin-bottom:48px}
+.pair h3,.steps h3,.sequence h3{font-size:54px}
+.steps,.sequence{grid-template-columns:repeat(3,1fr);align-items:start;gap:58px}
+.steps .n,.sequence .n{display:block;color:var(--ac);font:var(--weight) 98px/1 var(--face);letter-spacing:var(--track);margin-bottom:44px}
+.steps .block{border-top:4px solid var(--ac);padding-top:27px}
+.steps p,.sequence p{font-size:37px}
+.sequence{gap:0}
+.sequence .block{position:relative;padding-right:44px}
+.sequence .n{border-bottom:4px solid var(--ac);padding-bottom:38px;margin-bottom:54px;margin-right:-44px}
+.sequence .n:after{content:'';position:absolute;left:0;top:121px;width:32px;height:32px;background:var(--ac);border-radius:50%}
+.rows{grid-template-rows:repeat(3,1fr);gap:0}
+.rows .block{display:grid;grid-template-columns:135px 430px 1fr;gap:38px;align-items:center;height:100%;border-top:2px solid var(--hair)}
+.rows h3{margin:0}.rows .n{font:400 44px/1 var(--mono);color:var(--ac)}
+.table,.bars,.columns{grid-template-columns:1.65fr 1fr;gap:93px}
+table{width:100%;font-size:42px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{border-bottom:2px solid var(--hair);text-align:right;padding:26px 8px}
+th:first-child,td:first-child{text-align:left}
+th{font:500 28px/1.25 var(--mono);color:var(--ac);border-top:4px solid var(--ac)}
+tbody tr:last-child{background:var(--soft)}
+.bars h3,.columns h3{font:500 28px/1.25 var(--mono);letter-spacing:0;margin-bottom:35px}
+.metric{display:flex;align-items:baseline;justify-content:space-between;font-size:36px;font-variant-numeric:tabular-nums}
+.bars .track{height:45px;margin:12px 0 35px;background:var(--soft)}
+.track i{display:block;width:var(--v);height:100%;background:var(--ac)}
+.graph{display:flex;height:390px;gap:30px}
+.graph .column{display:flex;flex-direction:column;justify-content:end;align-items:stretch;flex:1}
+.graph .track{height:280px;display:flex;align-items:end;order:2}
+.graph .track i{height:var(--v);width:100%}
+.graph .metric{display:contents}
+.graph b{order:1;font-size:46px;margin-bottom:12px}
+.graph span{order:3;margin-top:14px;font-size:31px}
+.column:not(.peak) i{background:color-mix(in srgb,var(--ac) 54%,var(--bg))}
+.serif h1 em{font-style:italic}
+.serif header{border-top:6px double var(--ink);border-bottom:0;padding:24px 0 0}
+.serif header .label:before{border-radius:50%}
+.serif .intro p{font-family:var(--face);font-style:italic;font-size:42px}
+.bold h1,.bold h2{line-height:.98}
+.bold header{border-width:5px;border-color:var(--ink);font-family:Arial,sans-serif;font-weight:800}
+.bold .n{font-weight:900}
+.bold .pair .block:nth-child(2){background:var(--ac);color:var(--bg);padding:34px 40px 42px}
+.bold .pair .block:nth-child(2) .big{color:inherit}
+.mono header .label:before{background:repeating-linear-gradient(90deg,var(--ac) 0 4px,transparent 4px 8px);width:69px}
+.mono h2{font-size:78px}
+.mono .intro p{font:400 30px/1.4 var(--mono)}
+.flip .intro{left:949px}
+.flip .art{left:54px}
+.low .intro{top:auto;bottom:182px;transform:none}
+.low .intro:before{content:'';display:block;width:98px;height:12px;background:var(--ac);margin-bottom:60px}
+.panel .art{width:846px;height:1080px;top:0;right:0;display:grid;place-items:center}
+.panel.cover header,.panel.cover footer{right:942px}
+.panel.cover footer span:last-child{display:none}
+.panel .art svg{height:auto}
+.panel.cover .intro{width:868px}
+.panel.cover .intro h1{width:868px}
+.panel.flip .art{left:0}
+.panel.flip .intro,.panel.flip.cover header,.panel.flip.cover footer{left:928px;right:96px}
+.invert .body:is(.table,.columns,.bars){grid-template-columns:1fr 1.65fr}
+.invert .body:is(.table,.columns,.bars) > :first-child{order:2}
+.editorial .body:is(.bars,.columns,.table){grid-template-columns:1.65fr 1fr}
+.editorial .body:is(.bars,.columns,.table) p{border-left:3px solid var(--ac);padding-left:52px;font:400 46px/1.2 var(--face)}
+[data-edit][contenteditable],[data-ref][contenteditable]{outline:2px dashed var(--ac);outline-offset:4px}
+[contenteditable]:focus{outline-style:solid}
+.pair .block{position:relative}
+.figure{position:absolute;top:24px;right:5px;width:238px}
+.figure svg{display:block;width:100%}
+.bold .pair .block:nth-child(2) .figure{right:25px}
+.pair.Switch .figure,.pair.Spectrum .figure{width:196px;top:46px}
+.pair.Arcade .big{font-size:106px}
+.pair.Arcade .figure{width:160px;top:33px}
+.Afterlight.sequence svg{width:100%;margin-bottom:20px}
+.Afterlight.sequence h3{margin-bottom:15px;font-size:47px}
+.Afterlight.sequence p{font-size:32px}
+}
+@page{size:1920px 1080px;margin:0}
+@media print{
+  .top,.foot,#leave,#feedback,#review,#reader{display:none!important}
+  body,.shell,.workspace,.surface,#canvas,#stage{
+    position:static!important;display:block!important;transform:none;width:1920px!important;height:auto!important;overflow:visible;
+    padding:0;margin:0;box-shadow:none;border-radius:0;aspect-ratio:auto;container-type:normal;
+  }
+  #stage .slide{position:relative;visibility:visible;height:1080px;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #stage .slide+.slide{break-before:page}
+  *{animation:none!important;outline:none!important}
+}
+</style></head>
+<body>
+<!--
+MIT License
+
+Copyright (c) 2025 Zara Zhang
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+MIT License
+
+Copyright (c) 2026 Yunaik
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<header class="top">
+<div class="brand"><svg viewBox="0 0 30 30"><rect x="3" y="3" width="21" height="17" rx="3" fill="currentColor"/><path d="M7 25h16q5 0 5-5V8"/><path d="M8 9h11M8 14h6" stroke="white"/></svg><span id="brand"></span></div>
+<div class="themes" aria-label="Slide theme">
+<button data-theme="original" style="--light:#211d19;--tone:#fba748"><i></i>Afterlight</button>
+<button data-theme="paper" style="--light:#fcf9ef;--tone:#7a3422"><i></i>Paper</button>
+<button data-theme="night" style="--light:#141826;--tone:#b8d7ff"><i></i>Night</button>
+</div>
+<div class="actions">
+<button id="edit" aria-label="Edit text" data-icon="pen"><span class="btntext">Edit text</span></button>
+<button id="notes" aria-label="Notes" data-icon="note"><span class="btntext">Notes</span></button>
+<div class="export">
+<button id="exports" aria-controls="menu" class="primary" data-icon="out" aria-expanded="false">Export</button>
+<div id="menu" hidden>
+<button data-output="slides" data-icon="page"><span>Slides only<small>HTML without notes or comments</small></span></button>
+<button data-output="draft" data-icon="note"><span>Review draft<small>HTML with notes, comments and replies</small></span></button>
+<button data-output="pdf" data-icon="print"><span>PDF<small>One page per slide</small></span></button>
+</div></div></div></header>
+<div class="shell">
+<div class="workspace">
+<div class="surface"><div id="canvas"><main class="paper" data-skin="original" id="stage">
+<section class="slide serif editorial cover active panel flip">
+<header><div class="label" data-edit>Afterlight &nbsp; / &nbsp; Film treatment</div><div data-number></div></header>
+<div class="art"><svg viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><clipPath id="dawn"><rect x="45" y="133" width="710" height="534" rx="0" fill="#211d19"/></clipPath></defs><g clip-path="url(#dawn)"><rect x="45" y="133" width="710" height="534" rx="0" fill="#815428"/><circle cx="514" cy="374" r="158" fill="#fba748" stroke="none" stroke-width="1"/><path d="M10 478L214 344L275 394L329 340L441 445L663 290L830 437V766H0Z" fill="#542d25" stroke="none" stroke-width="1"/><path d="M0 494L445 451L800 477V750H0Z" fill="#211d19" stroke="none" stroke-width="1"/><path d="M443 449L-150 757" fill="none" stroke="#fba748" stroke-width="5"/><path d="M443 449L103 757" fill="none" stroke="#fba748" stroke-width="5"/><path d="M443 449L356 757" fill="none" stroke="#fba748" stroke-width="5"/><path d="M443 449L609 757" fill="none" stroke="#fba748" stroke-width="5"/><path d="M443 449L862 757" fill="none" stroke="#fba748" stroke-width="5"/><path d="M0 213L460 317L0 337Z" fill="#211d19" stroke="none" stroke-width="1"/><rect x="95" y="310" width="25" height="204" rx="0" fill="#211d19"/><rect x="165" y="310" width="21" height="192" rx="0" fill="#211d19"/><rect x="235" y="310" width="17" height="180" rx="0" fill="#211d19"/><rect x="305" y="310" width="13" height="168" rx="0" fill="#211d19"/><rect x="375" y="310" width="9" height="156" rx="0" fill="#211d19"/><path d="M598 526V238H697 M524 490V313H605" fill="none" stroke="#211d19" stroke-width="9"/></g><rect x="54" y="77" width="32" height="28" rx="4" fill="#fff5de"/><rect x="54" y="693" width="32" height="28" rx="4" fill="#fff5de"/><rect x="105" y="77" width="32" height="28" rx="4" fill="#fff5de"/><rect x="105" y="693" width="32" height="28" rx="4" fill="#fff5de"/><rect x="156" y="77" width="32" height="28" rx="4" fill="#fff5de"/><rect x="156" y="693" width="32" height="28" rx="4" fill="#fff5de"/><rect x="207" y="77" width="32" height="28" rx="4" fill="#fff5de"/><rect x="207" y="693" width="32" height="28" rx="4" fill="#fff5de"/><rect x="258" y="77" width="32" height="28" rx="4" fill="#fff5de"/><rect x="258" y="693" width="32" height="28" rx="4" fill="#fff5de"/><rect x="309" y="77" width="32" height="28" rx="4" fill="#fff5de"/><rect x="309" y="693" width="32" height="28" rx="4" fill="#fff5de"/><rect x="360" y="77" width="32" height="28" rx="4" fill="#fff5de"/><rect x="360" y="693" width="32" height="28" rx="4" fill="#fff5de"/><rect x="411" y="77" width="32" height="28" rx="4" fill="#fff5de"/><rect x="411" y="693" width="32" height="28" rx="4" fill="#fff5de"/><rect x="462" y="77" width="32" height="28" rx="4" fill="#fff5de"/><rect x="462" y="693" width="32" height="28" rx="4" fill="#fff5de"/><rect x="513" y="77" width="32" height="28" rx="4" fill="#fff5de"/><rect x="513" y="693" width="32" height="28" rx="4" fill="#fff5de"/><rect x="564" y="77" width="32" height="28" rx="4" fill="#fff5de"/><rect x="564" y="693" width="32" height="28" rx="4" fill="#fff5de"/><rect x="615" y="77" width="32" height="28" rx="4" fill="#fff5de"/><rect x="615" y="693" width="32" height="28" rx="4" fill="#fff5de"/><rect x="666" y="77" width="32" height="28" rx="4" fill="#fff5de"/><rect x="666" y="693" width="32" height="28" rx="4" fill="#fff5de"/><rect x="717" y="77" width="32" height="28" rx="4" fill="#fff5de"/><rect x="717" y="693" width="32" height="28" rx="4" fill="#fff5de"/></svg></div><div class="intro"><h1 data-edit>The last train<br><em>leaves at dawn</em></h1><p data-edit>Short film · Director’s treatment</p></div>
+<footer><span data-ref>Fictional example</span><span data-edit>Film treatment</span></footer>
+</section>
+<section class="slide serif editorial ">
+<header><div class="label" data-edit>Afterlight &nbsp; / &nbsp; Premise</div><div data-number></div></header>
+<h2 data-edit>One platform frames the whole story</h2>
+<div class="body hero Afterlight"><div class="big" style="--hero:232px"><span data-edit>7 min</span></div><div class="block"><h3 data-edit>A story in one location</h3><p data-edit>An overnight porter finds a violin case beside the last bench. The train leaves in seven minutes. The porter must find its player before departure.</p></div></div>
+<footer><span data-ref>Fictional example</span><span data-edit>Film treatment</span></footer>
+</section>
+<section class="slide serif editorial ">
+<header><div class="label" data-edit>Afterlight &nbsp; / &nbsp; Shot list</div><div data-number></div></header>
+<h2 data-edit>Three shots trace the search</h2>
+<div class="body sequence Afterlight"><div class="block"><svg aria-hidden="true" viewBox="0 0 410 155"><rect x="0" y="0" width="410" height="155" fill="#774127"/><circle cx="294" cy="62" r="54" fill="#ffb543"/><path d="M0 118L158 99L410 152H0Z" stroke="#201713" fill="none" stroke-width="8"/><path d="M42 117V19H189M106 113V19M212 128L156 100L394 130" stroke="#201713" fill="none" stroke-width="8"/><circle cx="151" cy="52" r="21" fill="#201713"/><circle cx="151" cy="52" r="15" fill="#ffb543"/><path d="M152 43V53H164" stroke="#201713" fill="none" stroke-width="2"/><rect x="0" y="123" width="410" height="32" fill="#201713"/></svg><h3 data-edit>Wide shot</h3><p data-edit>The porter closes the waiting room. A lone case sits beneath the clock.</p></div><div class="block"><svg aria-hidden="true" viewBox="0 0 410 155"><rect x="0" y="0" width="410" height="155" fill="#774127"/><circle cx="294" cy="62" r="54" fill="#ffb543"/><path d="M0 77H310V131H0Z" stroke="#201713" fill="none" stroke-width="8"/><rect x="0" y="18" width="262" height="109" fill="#201713"/><rect x="6" y="36" width="47" height="45" fill="#ffb543"/><rect x="70" y="36" width="47" height="45" fill="#ffb543"/><rect x="134" y="36" width="47" height="45" fill="#ffb543"/><rect x="198" y="36" width="47" height="45" fill="#ffb543"/><path d="M0 141H410" stroke="#201713" fill="none" stroke-width="7"/><circle cx="294" cy="67" r="13" fill="#201713"/><path d="M293 75V116M292 110L273 139M294 110L318 139" stroke="#201713" fill="none" stroke-width="10"/></svg><h3 data-edit>Tracking shot</h3><p data-edit>The camera follows the porter past the empty carriages.</p></div><div class="block"><svg aria-hidden="true" viewBox="0 0 410 155"><rect x="0" y="0" width="410" height="155" fill="#774127"/><circle cx="294" cy="62" r="54" fill="#ffb543"/><path d="M0 10H390V140H0Z" stroke="#201713" fill="none" stroke-width="8"/><rect x="32" y="13" width="346" height="130" fill="#201713"/><rect x="52" y="26" width="306" height="96" fill="#ffb543"/><circle cx="259" cy="74" r="31" fill="#774127"/><circle cx="260" cy="147" r="59" fill="#774127"/><path d="M120 144L165 33" stroke="#201713" fill="none" stroke-width="7"/><rect x="0" y="141" width="410" height="14" fill="#201713"/></svg><h3 data-edit>Close-up</h3><p data-edit>A bow taps the window as the player spots the case.</p></div></div>
+<footer><span data-ref>Fictional example</span><span data-edit>Film treatment</span></footer>
+</section>
+<section class="slide serif editorial ">
+<header><div class="label" data-edit>Afterlight &nbsp; / &nbsp; Light study</div><div data-number></div></header>
+<h2 data-edit>The light changes with the station clock</h2>
+<div class="body pair Afterlight"><div class="block"><div class="figure"><svg aria-hidden="true" viewBox="0 0 260 170"><rect x="24" y="18" width="212" height="134" fill="#373650"/><circle cx="149" cy="109" r="34" fill="#ffb240"/><path d="M24 128H235M64 125V44H111" stroke="#e08a40" fill="none" stroke-width="8"/></svg></div><div class="big"><span data-edit>05:10</span></div><h3 data-edit>Before sunrise</h3><p data-edit>Amber platform lamps cut across the blue shadows under the roof.</p></div><div class="block"><div class="figure"><svg aria-hidden="true" viewBox="0 0 260 170"><rect x="24" y="18" width="212" height="134" fill="#ffcb86"/><circle cx="149" cy="64" r="34" fill="#fff5cc"/><path d="M24 128H235M64 125V44H111" stroke="#723621" fill="none" stroke-width="8"/></svg></div><div class="big"><span data-edit>05:17</span></div><h3 data-edit>Departure</h3><p data-edit>Daylight reaches the bench as the final carriage leaves.</p></div></div>
+<footer><span data-ref>Fictional example</span><span data-edit>Film treatment</span></footer>
+</section>
+<section class="slide serif editorial ">
+<header><div class="label" data-edit>Afterlight &nbsp; / &nbsp; Production plan</div><div data-number></div></header>
+<h2 data-edit>The crew can film the ending in two mornings</h2>
+<div class="body table Afterlight"><table><thead><tr><th data-edit>Call</th><th data-edit>First morning</th><th data-edit>Second morning</th></tr></thead><tbody><tr><td data-edit>04:30</td><td data-edit>Set lights</td><td data-edit>Match lights</td></tr><tr><td data-edit>05:10</td><td data-edit>Wide shot</td><td data-edit>Tracking shot</td></tr><tr><td data-edit>05:17</td><td data-edit>Train exit</td><td data-edit>Window detail</td></tr></tbody></table><p data-edit>Reserve a third morning if cloud cover prevents the shots from matching.</p></div>
+<footer><span data-ref>Fictional example</span><span data-edit>Film treatment</span></footer>
+</section>
+</main></div></div>
+<div class="foot">
+<div class="pager"><button id="back" aria-label="Previous slide" data-icon="left"></button><span id="position" aria-live="polite"></span><button id="next" aria-label="Next slide" data-icon="right"></button></div>
+<div id="strip" role="group" aria-label="Slides"></div>
+<div class="actions-mobile"><button class="small-control" id="editSmall" aria-label="Edit text" data-icon="pen"></button><button class="small-control" id="notesSmall" aria-label="Notes" data-icon="note"></button><button id="present" data-icon="expand" aria-label="Present"></button></div>
+</div></div>
+<aside id="review" hidden>
+<div class="heading"><div><h2>Slide notes</h2><p class="subhead" id="context"></p></div><button id="close" aria-label="Close notes" data-icon="x"></button></div>
+<div class="row"><label for="note"><h3>Speaker note</h3></label></div>
+<textarea id="note" placeholder="What do you want to say?"></textarea>
+<div class="hint" data-icon="lock">Included in the review draft only</div>
+<div id="discussion"><div class="row"><label for="comment"><h3>Comment</h3></label><button id="revise" hidden>Edit</button></div>
+<div id="compose"><textarea id="comment" aria-label="Comment" placeholder="Leave a comment on this slide"></textarea><button class="primary" id="post" disabled>Add comment</button></div>
+<div id="thread" hidden><p id="posted"></p><div class="row"><label for="reply"><h3>Reply</h3></label></div><textarea id="reply" placeholder="Write a reply"></textarea></div>
+</div></aside>
+<div id="reader"></div>
+</div>
+<div id="leave"><button aria-label="Previous" data-icon="left"></button><button id="exit">Exit</button><button aria-label="Next" data-icon="right"></button></div>
+<div id="feedback" role="status"></div>
+<script>
+const original = document.documentElement.cloneNode(true)
+const $=id=>document.getElementById(id)
+const icons={pen:'M4 20l5-1 12-12-5-5L4 14zM14 4l5 5',note:'M5 3h14q2 0 2 2v10l-6 6H5q-2 0-2-2V5q0-2 2-2ZM15 21v-6h6M8 8h8M8 12h5',out:'M12 3v12M7 8l5-5 5 5M4 14v6h16v-6',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',expand:'M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5',x:'M6 6l12 12M18 6L6 18',print:'M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6Z',page:'M4 4h16v13H4ZM12 17v4M8 21h8',lock:'M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3M12 14v3'}
+document.querySelectorAll('[data-icon]').forEach(el=>{
+ el.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[el.dataset.icon]+'"/></svg>')
+ if(el.ariaLabel)el.title=el.ariaLabel
+})
+const stage = $('stage')
+const pages = [...stage.querySelectorAll(':scope > section.slide')]
+const fields = ['note', 'comment', 'reply']
+let slide = 0
+let editing = false
+let timer
+$('brand').textContent = document.title
+
+const size = new ResizeObserver(entries => {
+  for (const item of entries) item.target.style.setProperty('--s', item.contentRect.width / 1920)
+})
+size.observe($('canvas'))
+
+function label(page) {
+  return page.querySelector('header .label')?.textContent.split('/').pop().trim()
+    || page.querySelector('h1,h2')?.textContent || 'Slide'
+}
+
+const thumbs = pages.map((page, i) => {
+  const number = page.querySelector('[data-number]')
+  const two = n => String(n).padStart(2, '0')
+  if (number) number.textContent = two(i + 1) + ' / ' + two(pages.length)
+  const button = document.createElement('button')
+  button.className = 'thumb'
+  button.onclick = () => go(i)
+  const frame = button.appendChild(document.createElement('span'))
+  frame.inert = true
+  const root = frame.attachShadow({mode:'open'})
+  root.appendChild($('slide-styles').cloneNode(true))
+  const paper = root.appendChild(document.createElement('div'))
+  paper.className = 'paper'
+  $('strip').appendChild(button)
+  size.observe(frame)
+  return {button, paper}
+})
+
+function copySlide(page, active, review) {
+  const copy = page.cloneNode(true)
+  copy.classList.toggle('active', active)
+  copy.querySelectorAll('[contenteditable]').forEach(node => node.removeAttribute('contenteditable'))
+  if (!review) for (const key of [...fields, 'posted']) delete copy.dataset[key]
+  return copy
+}
+
+function thumbnail(i) {
+  thumbs[i].paper.replaceChildren(copySlide(pages[i], true, false))
+  thumbs[i].button.setAttribute('aria-label', (i + 1) + ' · ' + label(pages[i]))
+}
+
+function choose(theme) {
+  stage.dataset.skin = theme
+  for (const el of document.querySelectorAll('[data-theme]')) {
+    el.setAttribute('aria-pressed', String(el.dataset.theme === theme))
+  }
+  for (const thumb of thumbs) thumb.paper.dataset.skin = theme
+}
+
+function mark(i) {
+  thumbs[i].button.classList.toggle('has-note', fields.some(key => pages[i].dataset[key]))
+}
+
+function textMode(on) {
+  editing = on
+  for (const id of ['edit','editSmall']) $(id).setAttribute('aria-pressed', String(on))
+  stage.querySelectorAll('[data-edit],[data-ref]').forEach(node => {
+    if (on) node.contentEditable = 'plaintext-only'
+    else node.removeAttribute('contenteditable')
+  })
+}
+
+function edit() {
+  textMode(!editing)
+  clearTimeout(timer)
+  $('feedback').textContent = editing ? 'Select text on the slide to edit it.' : 'Export a review draft to save your edits.'
+  timer = setTimeout(() => $('feedback').textContent = '', 2400)
+}
+
+function read() {
+  const page = pages[slide]
+  const reader = $('reader')
+  reader.replaceChildren()
+  function line(tag, text) {
+    reader.appendChild(document.createElement(tag)).textContent = text
+  }
+  $('context').textContent = 'Slide ' + (slide + 1) + ' of ' + pages.length + ' · ' + label(page)
+  line('small', $('context').textContent)
+  for (const el of page.querySelectorAll('h1,h2,h3,p,.metric,.big,table,footer')) {
+    if (el.matches('table')) {
+      const table = el.cloneNode(true)
+      table.querySelectorAll('[contenteditable]').forEach(cell => cell.removeAttribute('contenteditable'))
+      reader.appendChild(table)
+    } else {
+      const tag = el.matches('h1,h2') ? 'h2' : el.matches('h3,b') ? 'h3' : el.matches('footer') ? 'small' : 'p'
+      line(tag, (el.matches(".metric") ? [...el.children].map(c=>c.innerText).join(" · ") : el.innerText).replaceAll('\n', el.matches('.metric') ? ' · ' : ' '))
+    }
+  }
+}
+
+stage.addEventListener('input', () => {
+  thumbnail(slide)
+  read()
+})
+
+function showNotes() {
+  const data = pages[slide].dataset
+  for (const key of fields) $(key).value = data[key] || ''
+  $('post').disabled = !$('comment').value.trim()
+  $('posted').textContent = $('comment').value
+  $('revise').hidden = $('thread').hidden = !data.posted
+  $('compose').hidden = Boolean(data.posted)
+}
+
+function go(n) {
+  pages[slide].classList.remove('active')
+  thumbs[slide].button.setAttribute('aria-current', 'false')
+  slide = Math.min(pages.length - 1, Math.max(0, n))
+  pages[slide].classList.add('active')
+  $('position').textContent = (slide + 1) + ' / ' + pages.length
+  $('back').disabled = $('leave').firstElementChild.disabled = slide === 0
+  $('next').disabled = $('leave').lastElementChild.disabled = slide === pages.length - 1
+  const current = thumbs[slide].button
+  current.setAttribute('aria-current', 'true')
+  $('strip').scrollLeft = current.getBoundingClientRect().left - $('strip').getBoundingClientRect().left
+    + $('strip').scrollLeft + (current.offsetWidth - $('strip').clientWidth) / 2
+  showNotes()
+  read()
+}
+
+function toggleNotes() {
+  $('review').hidden = !$('review').hidden
+  for (const id of ['notes','notesSmall']) $(id).setAttribute('aria-pressed', String(!$('review').hidden))
+  if ($('review').hidden) ($('notes').offsetWidth ? $('notes') : $('notesSmall')).focus({preventScroll:true})
+}
+
+function menu(open) {
+  $('menu').hidden = !open
+  $('exports').setAttribute('aria-expanded', String(open))
+}
+
+function present() {
+  const active = document.body.classList.toggle('presenting')
+  textMode(false)
+  $('feedback').textContent = ''
+  if (active) $('exit').focus()
+  else {
+    $('present').focus({preventScroll:true})
+    go(slide)
+  }
+}
+
+function download(review) {
+  // Start with untouched controls to exclude private text from the live review panel.
+  const output = original.cloneNode(true)
+  const deck = output.querySelector('#stage')
+  deck.dataset.skin = stage.dataset.skin
+  deck.replaceChildren(...pages.map((page, i) => copySlide(page, i === 0, review)))
+  const link = document.createElement('a')
+  link.download = document.title + (review ? '-review' : '-slides') + '.html'
+  link.href = URL.createObjectURL(new Blob(['<!doctype html>\n', output.outerHTML], {type:'text/html'}))
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000)
+}
+
+$('next').onclick = $('leave').lastElementChild.onclick = () => go(slide + 1)
+$('back').onclick = $('leave').firstElementChild.onclick = () => go(slide - 1)
+$('notes').onclick = $('notesSmall').onclick = $('close').onclick = toggleNotes
+$('edit').onclick = $('editSmall').onclick = edit
+$('present').onclick = $('exit').onclick = present
+for (const el of document.querySelectorAll('[data-theme]')) el.onclick = () => choose(el.dataset.theme)
+for (const name of fields) $(name).oninput = () => {
+  pages[slide].dataset[name] = $(name).value
+  $('post').disabled = !$('comment').value.trim()
+  mark(slide)
+}
+$('revise').onclick = () => {
+  delete pages[slide].dataset.posted
+  showNotes()
+  $('comment').focus()
+}
+$('post').onclick = () => {
+  pages[slide].dataset.posted = 'true'
+  showNotes()
+  $('reply').focus({preventScroll:true})
+}
+$('exports').onclick = () => menu($('menu').hidden)
+document.addEventListener('click', event => { if (!event.target.closest('.export')) menu(false) })
+for (const button of document.querySelectorAll('[data-output]')) button.onclick = () => {
+  menu(false)
+  $('exports').focus()
+  if (button.dataset.output === 'pdf') window.print()
+  else download(button.dataset.output === 'draft')
+}
+document.addEventListener('keydown', event => {
+  const key = event.key.toLowerCase()
+  if ((event.ctrlKey || event.metaKey) && key === 's') {
+    event.preventDefault()
+    download(true)
+    return
+  }
+  if (event.ctrlKey || event.metaKey || event.altKey) return
+  const target = event.target
+  if (target.matches('textarea') || target.isContentEditable) {
+    if (key === 'escape') target.blur()
+    return
+  }
+  const presenting = document.body.classList.contains('presenting')
+  if (key === 'escape') {
+    if (!$('menu').hidden) { menu(false); $('exports').focus() }
+    else if (presenting) present()
+    else if (editing) edit()
+    else if (!$('review').hidden) toggleNotes()
+    return
+  }
+  if (!$('menu').hidden) return
+  if (key === 'arrowright') go(slide + 1)
+  if (key === 'arrowleft') go(slide - 1)
+  if (key === 'home' || key === 'end') {
+    event.preventDefault()
+    go(key === 'home' ? 0 : pages.length - 1)
+  }
+  if (presenting) return
+  if (key === 'n') toggleNotes()
+  if (key === 'e') edit()
+})
+pages.forEach((page, i) => {
+  page.classList.remove('active')
+  thumbnail(i)
+  mark(i)
+})
+choose(stage.dataset.skin)
+go(0)
+</script></body></html>

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 
 function invoke(script, ...args) {
@@ -61,4 +61,18 @@ test('invalid case paths fail before reading anything outside the skill', () => 
   const result = invoke('eval', '..', 'outcome-abc');
   assert.equal(result.status, 1);
   assert.match(result.stderr, /Unknown skill/);
+});
+
+test('the offline slide gallery matches the current templates', t => {
+  const root = mkdtempSync(join(tmpdir(), 'slide-gallery-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const templates = 'skills/html-slides/assets/templates';
+  const script = 'scripts/refresh-slide-gallery.mjs';
+  const gallery = join(templates, 'index.html');
+  cpSync(templates, join(root, templates), { recursive: true });
+  cpSync(script, join(root, script));
+  const result = spawnSync(process.execPath, [join(root, script)], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  assert.ok(readFileSync(gallery).equals(readFileSync(join(root, gallery))),
+    'Run node scripts/refresh-slide-gallery.mjs to update the template previews and downloads.');
 });
