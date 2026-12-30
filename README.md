@@ -48,17 +48,24 @@ It drew A, B and C with the pros and cons of each, and recommended B. B puts the
 ## Cut the sentences that say nothing
 
 ```diff
-- Our findings underscore the importance of rigorously evaluating proposed
-- methods and openly reporting negative or inconclusive results to advance
-- our understanding of the challenges in deep learning.
-! Puffery. What did the study find?
-+ The regularization term did not improve test accuracy.
+- Our findings underscore the
+- importance of rigorously
+- evaluating proposed methods
+- and openly reporting
+- negative or inconclusive
+- results to advance our
+- understanding of the
+- challenges in deep learning.
+! Puffery.
+! What did the study find?
++ The regularization term did
++ not improve test accuracy.
 + In some cases, accuracy fell.
 ```
 
 Does the first sentence sound familiar? It's AI slop. It's annoying, and sometimes I catch myself talking like that.
 
-It is the last sentence of [a paper written by Sakana's AI Scientist](https://github.com/SakanaAI/AI-Scientist-ICLR2025-Workshop-Experiment/blob/master/compositional-regularization/annotated_paper.pdf). Reviewers at an ICLR 2025 workshop [scored it above the average acceptance threshold](https://sakana.ai/ai-scientist-first-publication/). It was an agreed experiment, and the paper was withdrawn afterwards. The finding is in section 4.2.2, and the last two lines are my plain version of it.
+It is the last sentence of the conclusion in [a paper written by Sakana's AI Scientist](https://github.com/SakanaAI/AI-Scientist-ICLR2025-Workshop-Experiment/blob/master/compositional-regularization/annotated_paper.pdf). Reviewers at an ICLR 2025 workshop [scored it above the average acceptance threshold](https://sakana.ai/ai-scientist-first-publication/). It was an agreed experiment, and the paper was withdrawn afterwards. The paper gives the finding in section 4.2.2 and in its conclusion. The lines marked `+` are my plain version of it.
 
 [`ai-rhetoric-lint`](skills/ai-rhetoric-lint/) quotes each hit, names the rule and suggests a rewrite. It isn't allowed to make up a fact. When the text has no finding, the linter asks you for it.
 
@@ -86,7 +93,7 @@ When movement could explain something, [`ui`](skills/ui/) shows you a still and 
 
 ## You still make the call
 
-In one mock, the agent put "Esc Esc" next to a crossed-out microphone. I couldn't tell what it meant and said so. It moved the microphone and wrote "Esc Esc to stop" beside the button. I asked why the microphone had moved away. The agent called that a mistake and put it back in a fixed place.
+In one mock, the agent put "Esc Esc" next to a crossed-out microphone. I couldn't tell what it meant and said so. It moved the microphone and wrote "Esc Esc to stop" beside the button. I pointed out that the microphone had moved away. The agent called that a mistake and put it back in a fixed place.
 
 People draft, brainstorm and correct. The agent draws the options, measures and does the repetitive parts.
 
