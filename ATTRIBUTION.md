@@ -36,6 +36,8 @@ Charles Liu wrote the [Charles Skills collection](https://github.com/LemonFace03
 
 Yunaik wrote [mascot-design](skills/mascot-design/), [ai-rhetoric-lint](https://github.com/agtai/skills/blob/3d064c7ca38cab24c057b9db7cecfa1b5e712933/ai-rhetoric-lint/SKILL.md) and [oss-readiness](https://github.com/agtai/skills/blob/3d064c7ca38cab24c057b9db7cecfa1b5e712933/oss-readiness/SKILL.md). Each uses MIT here. The last two links identify the AGTAI source versions.
 
+The [AI rhetoric lint rules](skills/ai-rhetoric-lint/SKILL.md#credits) draw on observations by Wikipedia contributors in [Wikipedia:Signs of AI writing, revision 1393990439](https://en.wikipedia.org/w/index.php?title=Wikipedia:Signs_of_AI_writing&oldid=1393990439) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). The skill uses original wording and examples.
+
 ## Optional dependencies
 
 External tools have their own terms. See [Remotion licensing](https://www.remotion.dev/docs/license) before rendering launch videos. Users must clear rights to any images, recordings and music supplied to the tools.
