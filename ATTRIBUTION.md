@@ -32,6 +32,8 @@ Charles Liu wrote the [Charles Skills collection](https://github.com/LemonFace03
 
 [Damir Sokolovsky’s Unslop](https://github.com/heydamir/unslop/tree/86c7e48a902b3ebab404a79489efdf16ae068773/skills/unslop) and Charles Liu’s adaptation both use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [redesign notes](skills/ui/references/redesign/README.md#credits) describe both sets of changes. The [Unslop tests](test/) by Damir Sokolovsky use the new script paths. The included reference images are his examples. The [tool tests](test/tools.test.mjs) and [catalogue tests](test/catalogue.test.mjs) are original MIT work. The colour and style evaluation images come from the corresponding Charles Liu skill revisions listed above. The mascot gallery and rigs are by Yunaik.
 
+The posters and motion studies in the root README were drawn in code for this repository. Their styles and effects follow Charles Liu’s [graphic references](https://www.youtube.com/shorts/15smag4zpXE) and the videos credited in the [effect guide](skills/ui/references/effects.md) and [library directory](skills/ui/references/libraries.md). The keyboard screens show [Flicky](https://github.com/Yunaik/flicky-keyboard).
+
 ## Original work
 
 Yunaik wrote [mascot-design](skills/mascot-design/), [ai-rhetoric-lint](https://github.com/agtai/skills/blob/3d064c7ca38cab24c057b9db7cecfa1b5e712933/ai-rhetoric-lint/SKILL.md) and [oss-readiness](https://github.com/agtai/skills/blob/3d064c7ca38cab24c057b9db7cecfa1b5e712933/oss-readiness/SKILL.md). Each uses MIT here. The last two links identify the AGTAI source versions.
